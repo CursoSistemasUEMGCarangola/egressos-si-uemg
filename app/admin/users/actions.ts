@@ -7,7 +7,7 @@ import { z } from 'zod'
 
 const userSchema = z.object({
     email: z.string().email("Email inválido"),
-    alternativeEmail: z.string().email("Email alternativo inválido").optional().or(z.literal("")),
+    alternativeEmail: z.string().email("Email alternativo inválido").nullable().optional().or(z.literal("")),
     fullName: z.string().min(3, "Nome completo é obrigatório"),
     role: z.enum(['aluno', 'professor', 'coordenador', 'administrador', 'egresso']),
     password: z.string().min(6, "A senha deve ter no mínimo 6 caracteres").optional(),
@@ -16,7 +16,7 @@ const userSchema = z.object({
 const updateUserSchema = z.object({
     id: z.string(),
     email: z.string().email("Email inválido"),
-    alternativeEmail: z.string().email("Email alternativo inválido").optional().or(z.literal("")),
+    alternativeEmail: z.string().email("Email alternativo inválido").nullable().optional().or(z.literal("")),
     fullName: z.string().min(3, "Nome completo é obrigatório"),
     role: z.enum(['aluno', 'professor', 'coordenador', 'administrador', 'egresso']),
 })

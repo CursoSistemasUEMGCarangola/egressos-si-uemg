@@ -38,7 +38,9 @@ export function JobCard({ job, currentUserId }: JobCardProps) {
         estagio: "Estágio",
         emprego: "Emprego",
         trainee: "Trainee",
+        monitoria: "Monitoria",
         freelance: "Freelance",
+        pj: "Contratação PJ",
         projeto_pesquisa: "Projeto de Pesquisa"
     }
 

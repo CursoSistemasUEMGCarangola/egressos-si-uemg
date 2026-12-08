@@ -4,6 +4,7 @@ import { createClient } from '@/utils/supabase/server'
 import { loginSchema, signupSchema, LoginFormData, SignupFormData } from './schema'
 import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
+import { z } from 'zod'
 
 export async function login(formData: LoginFormData) {
     const supabase = await createClient()
@@ -105,7 +106,12 @@ import { sendEmail } from '@/lib/brevo'
 import { getPasswordRecoveryEmailHtml } from '@/lib/email-templates'
 
 export async function recoverPassword(formData: FormData) {
-    const inputEmail = formData.get('email') as string
+    const emailParse = z.string().trim().email('Informe um e-mail válido.').safeParse(formData.get('email'))
+    if (!emailParse.success) {
+        return { error: emailParse.error.issues[0].message }
+    }
+
+    const inputEmail = emailParse.data
     const adminDb = createAdminClient()
 
     // Buscar perfil do usuário (suporta entrada tanto do email institucional quanto do alternativo)

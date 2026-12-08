@@ -71,6 +71,7 @@ export async function createJob(formData: FormData) {
         .from('opportunities')
         .insert({
             ...validated.data,
+            expires_at: validated.data.expires_at || null,
             author_id: user.id,
             status: 'aberta'
         })
@@ -80,6 +81,8 @@ export async function createJob(formData: FormData) {
     }
 
     revalidatePath('/admin/jobs')
+    revalidatePath('/jobs')
+    revalidatePath('/')
     return { success: 'Vaga criada com sucesso!' }
 }
 
@@ -140,6 +143,8 @@ export async function updateJob(formData: FormData) {
     }
 
     revalidatePath('/admin/jobs')
+    revalidatePath('/jobs')
+    revalidatePath('/')
     return { success: 'Vaga atualizada com sucesso!' }
 }
 
@@ -174,5 +179,7 @@ export async function deleteJob(id: string) {
     }
 
     revalidatePath('/admin/jobs')
+    revalidatePath('/jobs')
+    revalidatePath('/')
     return { success: 'Vaga excluída com sucesso!' }
 }
