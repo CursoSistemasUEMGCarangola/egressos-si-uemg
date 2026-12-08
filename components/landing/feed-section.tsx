@@ -8,7 +8,7 @@ import { MentorCard } from "./mentor-card"
 import { JobCard } from "./job-card"
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 import { ArrowRight, MapPin, Building2, Briefcase, Globe } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import {
     Dialog,
     DialogContent,
@@ -28,6 +28,11 @@ interface FeedSectionProps {
 export function FeedSection({ mentors, jobs, hideInstagramFeed }: FeedSectionProps) {
     const [selectedJob, setSelectedJob] = useState<Job | null>(null)
     const [selectedMentor, setSelectedMentor] = useState<any | null>(null)
+    const [scriptVersion, setScriptVersion] = useState<number | null>(null)
+
+    useEffect(() => {
+        setScriptVersion(Date.now())
+    }, [])
 
     return (
         <section className="py-24 bg-white dark:bg-slate-900/50" id="comunidade">
@@ -115,7 +120,13 @@ export function FeedSection({ mentors, jobs, hideInstagramFeed }: FeedSectionPro
 
                             {/* Elfsight Widget */}
                             <div className="w-full relative z-10 p-2 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-800">
-                                <Script src="https://elfsightcdn.com/platform.js" strategy="lazyOnload" />
+                                {scriptVersion !== null && (
+                                    <Script
+                                        key={scriptVersion}
+                                        src={`https://elfsightcdn.com/platform.js?v=${scriptVersion}`}
+                                        strategy="lazyOnload"
+                                    />
+                                )}
                                 <div className="elfsight-app-b69fdb63-d325-420f-97d3-fe8ef9bafd62" data-elfsight-app-lazy></div>
                             </div>
                         </div>
